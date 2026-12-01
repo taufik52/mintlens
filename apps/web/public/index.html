@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MintLens — Know before you mint</title>
+  <meta name="description" content="MintLens is an on-chain mint verification agent for BNB Smart Chain. Paste a contract address and get a receipt-grade verdict before you mint." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>MintLens</h1>
+      <p class="tagline">Know before you mint. An on-chain verification agent for BSC mints.</p>
+    </header>
+
+    <section class="panel">
+      <form id="verify-form">
+        <label for="address">Contract address (BSC)</label>
+        <input id="address" type="text" placeholder="0x..." autocomplete="off" spellcheck="false" />
+        <label for="wallet">Your wallet (optional, read-only — only checks balance)</label>
+        <input id="wallet" type="text" placeholder="0x... (optional)" autocomplete="off" spellcheck="false" />
+        <button id="verify-btn" type="submit">Verify mint</button>
+      </form>
+      <div class="examples">
+        <span>Try:</span>
+        <button type="button" data-ca="0x55d398326f99059ff775485246999027b3197955">USDT (ERC-20)</button>
+        <button type="button" data-ca="0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c">WBNB</button>
+        <button type="button" data-ca="0xa75526d63bd5E3b3e8A65a5f2efEF45072904d04">Bound Agents (sold out)</button>
+      </div>
+      <p class="note">Read-only. MintLens only calls public BSC RPCs (<code>eth_call</code>, <code>eth_getCode</code>). It never builds a transaction, never asks for a signature, and never needs a key or a wallet connection.</p>
+    </section>
+
+    <section id="trace-panel" class="panel hidden">
+      <h2>Agent trace</h2>
+      <ol id="trace"></ol>
+    </section>
+
+    <section id="result" class="panel hidden">
+      <h2>Verdict</h2>
+      <div id="verdict-badge">—</div>
+      <dl id="facts"></dl>
+      <h3>Why</h3>
+      <ul id="reasons"></ul>
+      <h3>Checks</h3>
+      <table id="checks">
+        <thead><tr><th></th><th>Check</th><th>Evidence</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="duration" class="note"></p>
+    </section>
+
+    <footer>
+      <p>MintLens 0.1.0 — built for the Zyrelyx Global AI Hackathon (Dec 1–7, 2026).
+      Free to use: public BSC RPCs, no keys. Source: <a href="https://github.com/taufik52/mintlens">github.com/taufik52/mintlens</a>.
+      A verdict is on-chain evidence, not financial advice.</p>
+    </footer>
+  </main>
+  <script src="mintlens.bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

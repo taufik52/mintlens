@@ -1,0 +1,47 @@
+{
+  "address": "0x55d398326f99059ff775485246999027b3197955",
+  "chain": "BNB Smart Chain",
+  "chainId": 56,
+  "name": "Tether USD",
+  "symbol": "USDT",
+  "decimals": 18,
+  "standard": "ERC20",
+  "isProxy": false,
+  "totalSupply": "9184991536506259764116723649",
+  "mintFunctions": [
+    {
+      "sig": "mint(uint256)",
+      "selector": "0xa0712d68",
+      "ok": false,
+      "revertReason": "Ownable: caller is not the owner"
+    }
+  ],
+  "checks": [
+    {
+      "id": "code",
+      "label": "Contract code",
+      "status": "pass",
+      "evidence": "Bytecode present at the address.",
+      "ms": 5597
+    },
+    {
+      "id": "standard",
+      "label": "Token standard",
+      "status": "pass",
+      "evidence": "Detected ERC20 (identity views answered).",
+      "ms": 5597
+    },
+    {
+      "id": "mint-sim",
+      "label": "Mint simulation (value 0)",
+      "status": "warn",
+      "evidence": "No mint path simulated OK; see revert reasons.",
+      "ms": 153
+    }
+  ],
+  "verdict": "NEEDS_REVIEW",
+  "reasons": [
+    "This is an ERC-20 token contract, not an NFT mint — no NFT mint function was found."
+  ],
+  "durationMs": 6397
+}

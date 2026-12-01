@@ -1,0 +1,60 @@
+{
+  "address": "0xa75526d63bd5E3b3e8A65a5f2efEF45072904d04",
+  "chain": "BNB Smart Chain",
+  "chainId": 56,
+  "name": "Bound Agents",
+  "symbol": "BOUND",
+  "standard": "ERC721",
+  "isProxy": false,
+  "totalSupply": "10000",
+  "maxSupply": "10000",
+  "mintFunctions": [
+    {
+      "sig": "mint(uint256)",
+      "selector": "0xa0712d68",
+      "ok": false,
+      "revertSelector": "0xf947691f"
+    },
+    {
+      "sig": "freeMint()",
+      "selector": "0x5b70ea9f",
+      "ok": false,
+      "revertSelector": "0xf947691f"
+    }
+  ],
+  "checks": [
+    {
+      "id": "code",
+      "label": "Contract code",
+      "status": "pass",
+      "evidence": "Bytecode present at the address.",
+      "ms": 5389
+    },
+    {
+      "id": "standard",
+      "label": "Token standard",
+      "status": "pass",
+      "evidence": "Detected ERC721 (identity views answered).",
+      "ms": 5389
+    },
+    {
+      "id": "supply",
+      "label": "Supply vs cap",
+      "status": "fail",
+      "evidence": "totalSupply 10000 / maxSupply 10000.",
+      "ms": 153
+    },
+    {
+      "id": "mint-sim",
+      "label": "Mint simulation (value 0)",
+      "status": "warn",
+      "evidence": "No mint path simulated OK; see revert reasons.",
+      "ms": 80
+    }
+  ],
+  "verdict": "AVOID",
+  "reasons": [
+    "Sold out: totalSupply 10000 has reached maxSupply 10000."
+  ],
+  "durationMs": 5824
+}

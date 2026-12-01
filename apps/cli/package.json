@@ -1,0 +1,1 @@
+{"bin":{"mintlens":"dist/cli.js"},"dependencies":{"@mintlens/verifier":"*"},"description":"MintLens command-line client: verify a BSC mint contract before you mint.","engines":{"node":">=20"},"name":"@mintlens/cli","scripts":{"build":"tsc -p tsconfig.json"},"type":"module","version":"0.1.0"}

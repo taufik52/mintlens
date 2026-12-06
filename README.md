@@ -19,7 +19,7 @@ It is an agent, not a checklist: three small agents cooperate on every verificat
 
 ## Quickstart
 
-**Web demo** (no install, no wallet, no key) — live deployment lands Dec 3–4 on a free static host; until then run it locally:
+**Web demo** (no install, no wallet, no key) — live at **https://mintlens-zyrelyx.netlify.app** (free Netlify static host). To run it locally:
 
 ```bash
 npm install

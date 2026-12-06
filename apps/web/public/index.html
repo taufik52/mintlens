@@ -21,6 +21,7 @@
         <label for="wallet">Your wallet (optional, read-only — only checks balance)</label>
         <input id="wallet" type="text" placeholder="0x... (optional)" autocomplete="off" spellcheck="false" />
         <button id="verify-btn" type="submit">Verify mint</button>
+        <p id="form-error" class="error hidden" role="alert"></p>
       </form>
       <div class="examples">
         <span>Try:</span>
@@ -29,6 +30,15 @@
         <button type="button" data-ca="0xa75526d63bd5E3b3e8A65a5f2efEF45072904d04">Bound Agents (sold out)</button>
       </div>
       <p class="note">Read-only. MintLens only calls public BSC RPCs (<code>eth_call</code>, <code>eth_getCode</code>). It never builds a transaction, never asks for a signature, and never needs a key or a wallet connection.</p>
+    </section>
+
+    <section class="panel">
+      <h2>How it works — three agents, one verdict</h2>
+      <ol class="agents">
+        <li><strong>Scout</strong> — identifies the contract: bytecode, proxy, token standard, name and symbol.</li>
+        <li><strong>Verifier</strong> — asks the chain: supply and caps, price and sale state, then simulates the mint functions against your wallet (read-only <code>eth_call</code>).</li>
+        <li><strong>Analyst</strong> — weighs the evidence into a verdict: <span class="v-safe">SAFE</span>, <span class="v-caution">CAUTION</span>, <span class="v-avoid">AVOID</span> or <span class="v-review">NEEDS_REVIEW</span>, with reasons and a check-by-check trace.</li>
+      </ol>
     </section>
 
     <section id="trace-panel" class="panel hidden">

@@ -75,7 +75,25 @@ button[type="submit"]:disabled { opacity: 0.6; cursor: wait; }
 #reasons { margin: 0; padding-left: 20px; }
 #reasons li { margin: 4px 0; }
 table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+#result { overflow-x: auto; }
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #262c48; vertical-align: top; }
 td:first-child { width: 24px; text-align: center; }
+.error { color: #ff8d8d; font-size: 0.9rem; margin: 10px 0 0; }
+.agents { margin: 0; padding-left: 20px; }
+.agents li { margin: 6px 0; }
+.v-safe { color: #7be2a0; font-weight: 700; }
+.v-caution { color: #ffd479; font-weight: 700; }
+.v-avoid { color: #ff8d8d; font-weight: 700; }
+.v-review { color: #9cc2ff; font-weight: 700; }
+@media (max-width: 560px) {
+  main { padding: 20px 12px 48px; }
+  header h1 { font-size: 1.9rem; }
+  .panel { padding: 16px; }
+  #facts { grid-template-columns: 1fr; gap: 0 0; }
+  #facts dt { margin-top: 8px; }
+  #facts dt:first-child { margin-top: 0; }
+  #verdict-badge { font-size: 1.15rem; }
+  table { font-size: 0.85rem; }
+}
 footer { color: #6b7392; font-size: 0.85rem; }
 footer a { color: #9cc2ff; }

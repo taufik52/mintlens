@@ -15,6 +15,7 @@
   var reasonsEl = document.getElementById("reasons");
   var checksBody = document.querySelector("#checks tbody");
   var durationEl = document.getElementById("duration");
+  var errorEl = document.getElementById("form-error");
 
   document.querySelectorAll(".examples button").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -76,9 +77,12 @@
     ev.preventDefault();
     var address = addressInput.value.trim();
     if (!/^0x[0-9a-fA-F]{40}$/.test(address)) {
-      alert("Enter a valid BSC contract address (0x + 40 hex chars).");
+      errorEl.textContent = "Enter a valid BSC contract address (0x + 40 hex chars).";
+      errorEl.classList.remove("hidden");
+      addressInput.focus();
       return;
     }
+    errorEl.classList.add("hidden");
     btn.disabled = true;
     btn.textContent = "Verifying…";
     traceList.innerHTML = "";

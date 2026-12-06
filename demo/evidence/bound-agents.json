@@ -1,0 +1,66 @@
+[    1ms] scout · start — Verifying 0xa75526d63bd5E3b3e8A65a5f2efEF45072904d04 on BSC (chain 56), read-only.
+[ 6406ms] scout · T1 code+proxy — Contract has bytecode.
+[ 6406ms] scout · T2 identity — Standard ERC721, name "Bound Agents" (BOUND)
+[ 7045ms] verifier · T4 sale state — price unreadable, paused unknown, sale active unknown.
+[ 7219ms] verifier · T5 mint sim — No mint path simulated OK with value 0; revert reasons recorded as evidence.
+[ 7220ms] analyst · verdict — Verdict: AVOID. Sold out: totalSupply 10000 has reached maxSupply 10000.
+{
+  "address": "0xa75526d63bd5E3b3e8A65a5f2efEF45072904d04",
+  "chain": "BNB Smart Chain",
+  "chainId": 56,
+  "name": "Bound Agents",
+  "symbol": "BOUND",
+  "standard": "ERC721",
+  "isProxy": false,
+  "totalSupply": "10000",
+  "maxSupply": "10000",
+  "mintFunctions": [
+    {
+      "sig": "mint(uint256)",
+      "selector": "0xa0712d68",
+      "ok": false,
+      "revertSelector": "0xf947691f"
+    },
+    {
+      "sig": "freeMint()",
+      "selector": "0x5b70ea9f",
+      "ok": false,
+      "revertSelector": "0xf947691f"
+    }
+  ],
+  "checks": [
+    {
+      "id": "code",
+      "label": "Contract code",
+      "status": "pass",
+      "evidence": "Bytecode present at the address.",
+      "ms": 6404
+    },
+    {
+      "id": "standard",
+      "label": "Token standard",
+      "status": "pass",
+      "evidence": "Detected ERC721 (identity views answered).",
+      "ms": 6404
+    },
+    {
+      "id": "supply",
+      "label": "Supply vs cap",
+      "status": "fail",
+      "evidence": "totalSupply 10000 / maxSupply 10000.",
+      "ms": 121
+    },
+    {
+      "id": "mint-sim",
+      "label": "Mint simulation (value 0)",
+      "status": "warn",
+      "evidence": "No mint path simulated OK; see revert reasons.",
+      "ms": 174
+    }
+  ],
+  "verdict": "AVOID",
+  "reasons": [
+    "Sold out: totalSupply 10000 has reached maxSupply 10000."
+  ],
+  "durationMs": 7220
+}

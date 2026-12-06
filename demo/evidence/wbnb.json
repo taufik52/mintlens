@@ -1,0 +1,46 @@
+[    1ms] scout · start — Verifying 0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c on BSC (chain 56), read-only.
+[ 6174ms] scout · T1 code+proxy — Contract has bytecode.
+[ 6175ms] scout · T2 identity — Standard ERC20, name "Wrapped BNB" (WBNB)
+[ 6869ms] verifier · T4 sale state — price unreadable, paused unknown, sale active unknown.
+[ 6870ms] verifier · T5 mint sim — No known mint selector appears in the contract bytecode — skipping simulations.
+[ 6870ms] analyst · verdict — Verdict: NEEDS_REVIEW. This is an ERC-20 token contract, not an NFT mint — no NFT mint function was found.
+{
+  "address": "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+  "chain": "BNB Smart Chain",
+  "chainId": 56,
+  "name": "Wrapped BNB",
+  "symbol": "WBNB",
+  "decimals": 18,
+  "standard": "ERC20",
+  "isProxy": false,
+  "totalSupply": "1555348601488833415313522",
+  "mintFunctions": [],
+  "checks": [
+    {
+      "id": "code",
+      "label": "Contract code",
+      "status": "pass",
+      "evidence": "Bytecode present at the address.",
+      "ms": 6173
+    },
+    {
+      "id": "standard",
+      "label": "Token standard",
+      "status": "pass",
+      "evidence": "Detected ERC20 (identity views answered).",
+      "ms": 6173
+    },
+    {
+      "id": "mint-sim",
+      "label": "Mint simulation (value 0)",
+      "status": "skip",
+      "evidence": "No known mint selector present in the contract bytecode.",
+      "ms": 1
+    }
+  ],
+  "verdict": "NEEDS_REVIEW",
+  "reasons": [
+    "This is an ERC-20 token contract, not an NFT mint — no NFT mint function was found."
+  ],
+  "durationMs": 6870
+}

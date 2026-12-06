@@ -1,0 +1,53 @@
+[    0ms] scout · start — Verifying 0x55d398326f99059ff775485246999027b3197955 on BSC (chain 56), read-only.
+[ 5692ms] scout · T1 code+proxy — Contract has bytecode.
+[ 5692ms] scout · T2 identity — Standard ERC20, name "Tether USD" (USDT)
+[ 6178ms] verifier · T4 sale state — price unreadable, paused unknown, sale active unknown.
+[ 6269ms] verifier · T5 mint sim — No mint path simulated OK with value 0; revert reasons recorded as evidence.
+[ 6270ms] analyst · verdict — Verdict: NEEDS_REVIEW. This is an ERC-20 token contract, not an NFT mint — no NFT mint function was found.
+{
+  "address": "0x55d398326f99059ff775485246999027b3197955",
+  "chain": "BNB Smart Chain",
+  "chainId": 56,
+  "name": "Tether USD",
+  "symbol": "USDT",
+  "decimals": 18,
+  "standard": "ERC20",
+  "isProxy": false,
+  "totalSupply": "9184991535506259764115723649",
+  "mintFunctions": [
+    {
+      "sig": "mint(uint256)",
+      "selector": "0xa0712d68",
+      "ok": false,
+      "revertReason": "Ownable: caller is not the owner"
+    }
+  ],
+  "checks": [
+    {
+      "id": "code",
+      "label": "Contract code",
+      "status": "pass",
+      "evidence": "Bytecode present at the address.",
+      "ms": 5691
+    },
+    {
+      "id": "standard",
+      "label": "Token standard",
+      "status": "pass",
+      "evidence": "Detected ERC20 (identity views answered).",
+      "ms": 5691
+    },
+    {
+      "id": "mint-sim",
+      "label": "Mint simulation (value 0)",
+      "status": "warn",
+      "evidence": "No mint path simulated OK; see revert reasons.",
+      "ms": 91
+    }
+  ],
+  "verdict": "NEEDS_REVIEW",
+  "reasons": [
+    "This is an ERC-20 token contract, not an NFT mint — no NFT mint function was found."
+  ],
+  "durationMs": 6270
+}
